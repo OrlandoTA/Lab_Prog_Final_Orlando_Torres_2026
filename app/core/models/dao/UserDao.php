@@ -4,9 +4,9 @@ namespace app\core\models\dao;
 use PDO;
 use app\core\models\dto\UserDto;
 use app\core\models\dao\base\BaseDao;
-use app\core\models\dao\base\InterfaceDao;
 
-final class UserDao extends BaseDao implements InterfaceDao{
+
+final class UserDao extends BaseDao{
 
     public function __construct(\PDO $conn)
     {

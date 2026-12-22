@@ -28,11 +28,15 @@ final class AuthenticationService{
             $usuarioDao->updatePassword(Password::hash($pass), (int)$usuario['id']);
         }
 
+        if($usuario === '' || $pass === ''){
+            throw new \Exception('Ingrese su usuario y su contraseña.');
+        }
+
         session_regenerate_id(true);
 
         $_SESSION["token"] = APP_TOKEN;
         $_SESSION["usuarioId"] = (int)$usuario["id"];
-        $_SESSION["usuario"] = $usuario["nombres"];
+        $_SESSION["usuario"] = $usuario["usuario"];
         $_SESSION["perfil"] = "administrador"; //Es el unico tipo de perfil que va a haber
         $_SESSION["motivoCierreSesion"] = SESSION_FINISHED;
     }

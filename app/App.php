@@ -23,7 +23,7 @@ final class App{
         $pipeline = new Pipeline();
         
         $pipeline->pipe(new ExceptionHandlerMiddleware())
-       // ->pipe(new AuthenticationMiddleware())
+       ->pipe(new AuthenticationMiddleware())
         ->pipe(new RouterMiddleware());
         
         $pipeline->process(new Request(), new Response());

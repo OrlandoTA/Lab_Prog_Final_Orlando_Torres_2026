@@ -33,14 +33,7 @@ final class AuthenticationMiddleware extends Middleware implements InterfaceMidd
 
             $request->setController(APP_AUTHENTICATION_CONTROLLER);
 
-            $accionesPublicas = [
-                APP_LOGIN_ACTION,
-                "passReset"
-            ];
 
-            if (!in_array($request->getAction(), $accionesPublicas)) {
-                $request->setAction(APP_DEFAULT_ACTION);
-            }
 
         }
             /*
